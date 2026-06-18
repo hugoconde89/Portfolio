@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hugo Conde Inspired Portfolio</title>
+    <style>
+        /* Premium Minimalist Design Variables */
+        :root {
+            --bg-color: #0b0c10;
+            --text-color: #f8fafc;
+            --accent-color: #66fcf1;
+            --muted-text: #94a3b8;
+            --card-bg: #1f2833;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Fixed Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            background: rgba(11, 12, 16, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        nav {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: var(--text-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--muted-text);
+            text-decoration: none;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Hero Layout (Wix Studio Style) */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+        }
+
+        .hero h2 {
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            font-weight: 400;
+            letter-spacing: 4px;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 6.5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -2px;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: 1px solid var(--text-color);
+            color: var(--text-color);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            font-weight: 600;
+            transition: all 0.4s ease;
+            background: transparent;
+        }
+
+        .btn:hover {
+            background: var(--text-color);
+            color: var(--bg-color);
+            transform: translateY(-3px);
+        }
+
+        .btn-accent {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        .btn-accent:hover {
+            background: var(--accent-color);
+            color: var(--bg-color);
+        }
+
+        /* Layout Sections */
+        section {
+            padding: 8rem 2rem;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        /* About Section Multi-column */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+
+        .about-text p {
+            color: var(--muted-text);
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            border-radius: 4px;
+            filter: grayscale(30%);
+            transition: filter 0.5s ease;
+        }
+
+        .about-image img:hover {
+            filter: grayscale(0%);
+        }
+
+        /* Projects Layout Showcase */
+        .project-row {
+            display: flex;
+            flex-direction: column;
+            gap: 6rem;
+        }
+
+        .project-item {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .project-item:nth-child(even) {
+            direction: rtl;
+        }
+
+        .project-item:nth-child(even) .project-info {
+            direction: ltr;
+        }
+
+        .project-img-wrapper {
+            overflow: hidden;
+            border-radius: 6px;
+            position: relative;
+        }
+
+        .project-img-wrapper img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .project-item:hover .project-img-wrapper img {
+            transform: scale(1.05);
+        }
+
+        .project-tag {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            color: var(--accent-color);
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-info h3 {
+            font-size: 2.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-info p {
+            color: var(--muted-text);
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        /* Contact Section */
+        .contact-content {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .contact-content h2 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            margin-bottom: 1.5rem;
+        }
+
+        .email-link {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 700;
+            word-break: break-all;
+            transition: opacity 0.3s;
+        }
+
+        .email-link:hover {
+            opacity: 0.8;
+        }
+
+        /* ANIMATION RULES (Intersection Observer triggers these) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s cubic-bezier(0.25, 1, 0.5, 1), transform 1s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Styling */
+        @media (max-width: 968px) {
+            .about-grid, .project-item {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .project-item:nth-child(even) {
+                direction: ltr;
+            }
+            .project-img-wrapper img {
+                height: 350px;
+            }
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <nav>
+            <a href="#" class="logo">HUGO CONDE</a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero / Intro -->
+    <main class="hero">
+        <h2>XR Spatial Designer</h2>
+        <h1>My Portfolio</h1>
+        <div class="hero-buttons">
+            <a href="#projects" class="btn btn-accent">View Work</a>
+            <a href="#contact" class="btn">Get In Touch</a>
+        </div>
+    </main>
+
+    <!-- About Section -->
+    <section id="about" class="reveal">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-grid">
+            <div class="about-text">
+                <h3>XR Design Student & Therapist</h3>
+                <p>I focus on creating intuitive, user-centered interactions in AR and VR. Mastering the core pillars of spatial design—from 3D modeling and prototyping to spatial UI and interaction mechanics.</p>
+                <p>Leveraging a deep clinical understanding of human movement, cognitive load, and activity analysis, I plan spatial experiences that prioritize ergonomics and sensory comfort.</p>
+            </div>
+            <div class="about-image">
+                <!-- Stock Image Placeholder -->
+                <img src="https://images.unsplash.com/photo-1593508512255-86ab42a8e620?auto=format&fit=crop&q=80&w=800" alt="Spatial Prototyping">
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <h2 class="section-title reveal">Selected Work</h2>
+        <div class="project-row">
+            
+            <!-- Project 1 -->
+            <div class="project-item reveal">
+                <div class="project-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1626379616459-b2ce1d9decbc?auto=format&fit=crop&q=80&w=1000" alt="Hospital Patients Flow">
+                </div>
+                <div class="project-info">
+                    <div class="project-tag">XR Design / Simulation</div>
+                    <h3>Hospital Flow</h3>
+                    <p>A simulation engine mapping out hospital environment dynamics. Developed mechanics focused completely on spatial UI/UX optimization and architectural layout design.</p>
+                    <a href="#" class="btn">Case Study</a>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="project-item reveal">
+                <div class="project-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&q=80&w=1000" alt="3D Blender Animation">
+                </div>
+                <div class="project-info">
+                    <div class="project-tag">3D Modeling / Animation</div>
+                    <h3>The Mug Animation</h3>
+                    <p>A narrative experiment rendered using Blender application principles. Utilizing camera timing loops and Disney's keyframe rules to grant real weight to virtual spaces.</p>
+                    <a href="#" class="btn">Watch Video</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="reveal">
+        <div class="contact-content">
+            <h2>Let's Work Together</h2>
+            <p style="color: var(--muted-text); margin-bottom: 2rem;">Have an interesting spatial design or interaction problem to solve?</p>
+            <a href="mailto:hugo.conde@example.com" class="email-link">hugo.conde@example.com</a>
+        </div>
+    </section>
+
+    <!-- Scroll Trigger Script -->
+    <script>
+        // Setup Scroll Intersection Observer
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealOnScroll = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                // If element is visible in view port, apply the animation class
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    // Stop observing once animated
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.15 // Triggers when 15% of the element is visible
+        });
+
+        revealElements.forEach(element => {
+            revealOnScroll.observe(element);
+        });
+    </script>
+</body>
+</html> 
